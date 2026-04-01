@@ -1,542 +1,586 @@
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
-  *{box-sizing:border-box;margin:0;padding:0}
-  :root{
-    --rose:#f7b2c1;--rose-d:#c96a7e;--rose-l:#fef0f3;
-    --sage:#a8d5b5;--sage-d:#4a8f60;--sage-l:#eef8f1;
-    --sky:#aad4f5;--sky-d:#2a6fa8;--sky-l:#eef6fd;
-    --amber:#f5d4a0;--amber-d:#b07a20;--amber-l:#fdf7ec;
-    --lilac:#c9bff0;--lilac-d:#5e4db8;--lilac-l:#f4f2fd;
-    --text:#2e2e2e;--text-m:#666;--text-l:#999;
-    --bg:#fafaf8;--card:#ffffff;--border:#ebe8e3;
-    --r:16px;
-  }
-  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);padding:0;min-height:100vh}
-  h1,h2,h3{font-family:'DM Serif Display',serif}
-  .app{max-width:820px;margin:0 auto;padding:24px 16px 48px}
-  .header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border)}
-  .header-title{font-size:28px;color:var(--text);line-height:1}
-  .header-sub{font-size:13px;color:var(--text-m);margin-top:4px;font-weight:300}
-  .month-nav{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500}
-  .nav-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text-m);transition:.15s}
-  .nav-btn:hover{background:var(--border)}
-  .tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
-  .tab{padding:8px 18px;border-radius:40px;border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:13px;font-weight:400;color:var(--text-m);transition:.15s;font-family:'DM Sans',sans-serif}
-  .tab:hover{border-color:#ccc}
-  .tab.active-sport{background:#eef6fd;border-color:var(--sky-d);color:var(--sky-d);font-weight:500}
-  .tab.active-cycle{background:#fef0f3;border-color:var(--rose-d);color:var(--rose-d);font-weight:500}
-  .tab.active-nutrition{background:#eef8f1;border-color:var(--sage-d);color:var(--sage-d);font-weight:500}
-  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-  .card{background:var(--card);border-radius:var(--r);border:1px solid var(--border);padding:20px}
-  .card-sm{padding:14px 16px}
-  .section-label{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text-l);margin-bottom:12px}
-  .big-num{font-size:32px;font-family:'DM Serif Display',serif;line-height:1}
-  .big-unit{font-size:13px;color:var(--text-m);margin-left:4px}
-  .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
-  .badge-rose{background:var(--rose-l);color:var(--rose-d)}
-  .badge-sage{background:var(--sage-l);color:var(--sage-d)}
-  .badge-sky{background:var(--sky-l);color:var(--sky-d)}
-  .badge-amber{background:var(--amber-l);color:var(--amber-d)}
-  .badge-lilac{background:var(--lilac-l);color:var(--lilac-d)}
-  .pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
-  .cal-day-hdr{font-size:10px;color:var(--text-l);text-align:center;padding:4px 0;font-weight:500}
-  .cal-day{width:100%;aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;border:1.5px solid transparent;transition:.15s;color:var(--text-m);user-select:none}
-  .cal-day:hover{background:#f5f5f5}
-  .cal-day.today{font-weight:500;color:var(--text);border-color:var(--border)}
-  .cal-day.empty{pointer-events:none}
-  .cal-day.sport-done{background:#dff0ff;color:var(--sky-d)}
-  .cal-day.sport-rest{background:#f5f5f5;color:#bbb}
-  .cal-day.menses{background:#fce4ec;color:var(--rose-d)}
-  .cal-day.fertile{background:#fff3e0;color:var(--amber-d)}
-  .cal-day.ovulation{background:#f3e5f5;color:var(--lilac-d);font-weight:500;border-color:var(--lilac-d)}
-  .cal-day.luteal{background:#f9f9f9;color:#aaa}
-  .cal-day.selected{border-color:#888;font-weight:500}
-  .progress-bar-wrap{height:8px;background:#f0ede8;border-radius:4px;overflow:hidden;margin-top:6px}
-  .progress-bar{height:100%;border-radius:4px;transition:.4s}
-  .log-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
-  .log-row:last-child{border-bottom:none}
-  .log-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-  .log-title{font-size:13px;font-weight:500}
-  .log-meta{font-size:11px;color:var(--text-l)}
-  .log-val{font-size:13px;font-weight:500;margin-left:auto;white-space:nowrap}
-  .input-row{display:flex;gap:8px;align-items:center;margin-top:12px}
-  .inp{border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:13px;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);outline:none;transition:.15s}
-  .inp:focus{border-color:#aaa}
-  .inp-sm{width:80px;text-align:center}
-  select.inp{cursor:pointer}
-  .btn{padding:8px 16px;border-radius:10px;border:none;cursor:pointer;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;transition:.15s}
-  .btn-sky{background:var(--sky-l);color:var(--sky-d)}
-  .btn-sky:hover{background:#d9ecff}
-  .btn-rose{background:var(--rose-l);color:var(--rose-d)}
-  .btn-rose:hover{background:#fddde6}
-  .btn-sage{background:var(--sage-l);color:var(--sage-d)}
-  .btn-sage:hover{background:#d7f0df}
-  .cycle-phase-bar{display:grid;grid-template-columns:5fr 5fr 1fr 14fr;gap:2px;margin-top:12px;border-radius:8px;overflow:hidden;height:14px}
-  .phase-seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:9px;color:white;font-weight:500}
-  .nutrition-ring{position:relative;width:100px;height:100px;margin:0 auto}
-  .ring-svg{transform:rotate(-90deg)}
-  .macro-row{display:flex;align-items:center;gap:8px;margin:6px 0}
-  .macro-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-  .macro-name{font-size:12px;color:var(--text-m);flex:1}
-  .macro-val{font-size:12px;font-weight:500}
-  .tip-box{background:var(--lilac-l);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:13px;color:var(--lilac-d);line-height:1.5}
-  .tip-icon{font-size:16px;margin-right:6px}
-  .fullcal-wrap{width:100%}
-  .stat-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .chip{padding:6px 12px;border-radius:20px;font-size:12px;border:1px solid var(--border);background:var(--bg);color:var(--text-m)}
-  @media(max-width:540px){
-    .grid-2,.grid-3{grid-template-columns:1fr}
-    .app{padding:16px 12px 40px}
-  }
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pink:#F4C0D1;--pink-d:#72243E;--pink-l:#FBEAF0;--pink-m:#993556;
+  --rose:#ED93B1;--rose-d:#D4537E;
+  --purple:#AFA9EC;--purple-d:#3C3489;--purple-l:#EEEDFE;--purple-m:#534AB7;
+  --teal:#5DCAA5;--teal-d:#085041;--teal-l:#E1F5EE;--teal-m:#0F6E56;
+  --amber:#EF9F27;--amber-d:#633806;--amber-l:#FAEEDA;--amber-m:#854F0B;
+  --coral:#F0997B;--coral-d:#712B13;--coral-l:#FAECE7;--coral-m:#993C1D;
+  --blue:#85B7EB;--blue-d:#0C447C;--blue-l:#E6F1FB;--blue-m:#185FA5;
+  --green:#97C459;--green-d:#27500A;--green-l:#EAF3DE;--green-m:#3B6D11;
+  --text:#2e2e2e;--text-m:#666;--text-l:#aaa;
+  --bg:#f8f6f2;--card:#fff;--border:#e8e3dc;
+  --r:14px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+h1,h2{font-family:'DM Serif Display',serif}
+.app{max-width:840px;margin:0 auto;padding:20px 16px 48px}
+
+.header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px;padding-bottom:18px;border-bottom:2px solid var(--border)}
+.header-left{display:flex;align-items:center;gap:14px}
+.logo-dot{width:36px;height:36px;border-radius:10px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px}
+.logo-dot span{border-radius:3px}
+.htitle{font-size:26px;line-height:1}
+.hsub{font-size:12px;color:var(--text-m);margin-top:3px;font-weight:300}
+.month-nav{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
+.nav-btn{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--text-m);transition:.15s}
+.nav-btn:hover{background:var(--border)}
+
+.tabs{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
+.tab{padding:9px 20px;border-radius:40px;border:2px solid var(--border);background:var(--card);cursor:pointer;font-size:13px;font-weight:400;color:var(--text-m);transition:.2s;font-family:'DM Sans',sans-serif}
+.tab:hover{border-color:#ccc}
+.tab.t-sport{background:#E6F1FB;border-color:#185FA5;color:#0C447C;font-weight:500}
+.tab.t-cycle{background:#FBEAF0;border-color:#993556;color:#72243E;font-weight:500}
+.tab.t-nutrition{background:#E1F5EE;border-color:#0F6E56;color:#085041;font-weight:500}
+
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.card{background:var(--card);border-radius:var(--r);padding:18px;border:1.5px solid var(--border)}
+.card-colored{border-radius:var(--r);padding:18px;border:none}
+.slabel{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text-l);margin-bottom:10px}
+.bnum{font-size:30px;font-family:'DM Serif Display',serif;line-height:1}
+.bunit{font-size:12px;color:var(--text-m);margin-left:3px;font-family:'DM Sans',sans-serif}
+
+.badge{display:inline-flex;align-items:center;padding:4px 11px;border-radius:20px;font-size:11px;font-weight:500}
+.b-pink{background:var(--pink-l);color:var(--pink-d)}
+.b-purple{background:var(--purple-l);color:var(--purple-d)}
+.b-teal{background:var(--teal-l);color:var(--teal-d)}
+.b-amber{background:var(--amber-l);color:var(--amber-d)}
+.b-coral{background:var(--coral-l);color:var(--coral-d)}
+.b-blue{background:var(--blue-l);color:var(--blue-d)}
+.b-green{background:var(--green-l);color:var(--green-d)}
+.pill-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:6px}
+.cal-hdr{font-size:10px;color:var(--text-l);text-align:center;padding:3px 0;font-weight:500}
+.cal-day{width:100%;aspect-ratio:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;border:2px solid transparent;transition:.12s;color:var(--text-m);user-select:none;position:relative}
+.cal-day:hover{filter:brightness(.95)}
+.cal-day.empty{pointer-events:none}
+.cal-day.today{border-color:#888;font-weight:500;color:var(--text)}
+.d-workout{background:#B5D4F4;color:#0C447C}
+.d-rest{background:#F1EFE8;color:#B4B2A9}
+.d-menses{background:#F4C0D1;color:#72243E}
+.d-follicular{background:#FAEEDA;color:#633806}
+.d-fertile{background:#FAC775;color:#633806}
+.d-ovulation{background:#CECBF6;color:#3C3489;border-color:#534AB7 !important;font-weight:500}
+.d-luteal{background:#E1F5EE;color:#085041}
+
+.pbar-wrap{height:7px;background:#f0ede8;border-radius:4px;overflow:hidden;margin-top:6px}
+.pbar{height:100%;border-radius:4px;transition:.4s}
+
+.log-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1.5px solid var(--border)}
+.log-row:last-child{border-bottom:none}
+.log-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.log-title{font-size:13px;font-weight:500}
+.log-meta{font-size:11px;color:var(--text-l)}
+.log-val{font-size:13px;font-weight:500;margin-left:auto;white-space:nowrap}
+
+.inp{border:1.5px solid var(--border);border-radius:9px;padding:8px 11px;font-size:13px;font-family:'DM Sans',sans-serif;background:#fdfcfa;color:var(--text);outline:none;transition:.15s}
+.inp:focus{border-color:#aaa;background:#fff}
+.inp-sm{width:75px;text-align:center}
+select.inp{cursor:pointer}
+.irow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+
+.btn{padding:8px 15px;border-radius:9px;border:none;cursor:pointer;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;transition:.15s}
+.btn:active{transform:scale(.97)}
+.btn-blue{background:#B5D4F4;color:#0C447C}
+.btn-blue:hover{background:#85B7EB}
+.btn-pink{background:#F4C0D1;color:#72243E}
+.btn-pink:hover{background:#ED93B1}
+.btn-teal{background:#9FE1CB;color:#085041}
+.btn-teal:hover{background:#5DCAA5}
+.btn-amber{background:#FAC775;color:#633806}
+.btn-amber:hover{background:#EF9F27}
+.btn-purple{background:#CECBF6;color:#3C3489}
+.btn-purple:hover{background:#AFA9EC}
+
+.phase-timeline{display:grid;grid-template-columns:5fr 4fr 2fr 13fr;gap:3px;margin-top:14px;border-radius:8px;overflow:hidden;height:18px}
+.phase-seg{display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:500}
+
+.ring-wrap{position:relative;width:96px;height:96px;flex-shrink:0}
+.ring-svg{transform:rotate(-90deg)}
+.ring-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+
+.macro-row{display:flex;align-items:center;gap:8px;margin:5px 0}
+.macro-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.macro-name{font-size:12px;color:var(--text-m);flex:1}
+.macro-val{font-size:12px;font-weight:500}
+
+.tip-box{border-radius:11px;padding:13px 15px;margin-top:14px;font-size:13px;line-height:1.5}
+
+.streak-grid{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.streak-row{display:flex;gap:4px}
+.streak-cell{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500}
+
+.phase-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.phase-card{border-radius:10px;padding:10px 8px;text-align:center}
+.phase-card-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.phase-card-days{font-size:11px;opacity:.75}
+
+.sym-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.sym-btn{border-radius:9px;padding:8px 6px;text-align:center;cursor:pointer;border:2px solid transparent;transition:.15s;font-size:11px;font-weight:500}
+.sym-btn.active{border-color:#888}
+
+.edit-section{background:#fdfcfa;border-radius:11px;padding:14px;border:1.5px solid var(--border);margin-top:14px}
+.edit-title{font-size:12px;font-weight:500;color:var(--text-m);margin-bottom:10px}
+.edit-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.edit-label{font-size:12px;color:var(--text-m);min-width:110px}
+
+@media(max-width:540px){.g2,.g3{grid-template-columns:1fr}.phase-cards{grid-template-columns:repeat(2,1fr)}.phase-timeline{grid-template-columns:5fr 4fr 2fr 11fr}}
 </style>
 
 <div class="app">
   <div class="header">
-    <div>
-      <h1 class="header-title">Wellness Tracker</h1>
-      <div class="header-sub">Monthly overview · April 2026</div>
+    <div class="header-left">
+      <div class="logo-dot">
+        <span style="background:#F4C0D1"></span>
+        <span style="background:#85B7EB"></span>
+        <span style="background:#5DCAA5"></span>
+        <span style="background:#EF9F27"></span>
+      </div>
+      <div>
+        <h1 class="htitle">Wellness Tracker</h1>
+        <div class="hsub" id="month-sub">Monthly overview · April 2026</div>
+      </div>
     </div>
     <div class="month-nav">
       <button class="nav-btn" onclick="changeMonth(-1)">‹</button>
-      <span id="monthLabel">April 2026</span>
+      <span id="monthLabel" style="min-width:90px;text-align:center">April 2026</span>
       <button class="nav-btn" onclick="changeMonth(1)">›</button>
     </div>
   </div>
 
   <div class="tabs">
-    <button class="tab active-sport" onclick="setTab('sport',this)">Sport & Activity</button>
-    <button class="tab" onclick="setTab('cycle',this)">Menstrual Cycle</button>
-    <button class="tab" onclick="setTab('nutrition',this)">Nutrition Plan</button>
+    <button class="tab t-sport" id="tab-sport" onclick="setTab('sport',this)">🏃 Sport & Activity</button>
+    <button class="tab" id="tab-cycle" onclick="setTab('cycle',this)">🌸 Menstrual Cycle</button>
+    <button class="tab" id="tab-nutrition" onclick="setTab('nutrition',this)">🥗 Nutrition Plan</button>
   </div>
 
+  <!-- ═══ SPORT ═══ -->
   <div id="view-sport">
-    <div class="grid-2" style="margin-bottom:16px">
-      <div class="card">
-        <div class="section-label">This month</div>
-        <div class="big-num" id="sport-workouts">0<span class="big-unit">workouts</span></div>
-        <div style="margin-top:10px">
-          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-m)">
-            <span>Goal: <span id="sport-goal-disp">12</span></span><span id="sport-pct">0%</span>
-          </div>
-          <div class="progress-bar-wrap"><div class="progress-bar" id="sport-bar" style="background:#aad4f5;width:0%"></div></div>
+    <div class="g2">
+      <div class="card-colored" style="background:#E6F1FB">
+        <div class="slabel" style="color:#185FA5">This month</div>
+        <div class="bnum" style="color:#0C447C" id="sw-count">0<span class="bunit">workouts</span></div>
+        <div style="margin-top:8px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:#185FA5"><span>Goal: <span id="sw-goal">12</span></span><span id="sw-pct">0%</span></div>
+          <div class="pbar-wrap"><div class="pbar" id="sw-bar" style="background:#378ADD;width:0%"></div></div>
         </div>
-        <div class="pill-row" id="sport-types"></div>
+        <div class="pill-row" id="sw-types"></div>
       </div>
-      <div class="card">
-        <div class="section-label">Weekly streak</div>
-        <div id="streak-dots" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px"></div>
-        <div style="margin-top:14px;font-size:12px;color:var(--text-m)">Total active time</div>
-        <div class="big-num" style="font-size:24px" id="total-mins">0<span class="big-unit">min</span></div>
+      <div class="card-colored" style="background:#FBEAF0">
+        <div class="slabel" style="color:#993556">Active time</div>
+        <div class="bnum" style="color:#72243E" id="sw-mins">0<span class="bunit">min</span></div>
+        <div style="margin-top:12px" class="slabel" style="color:#993556">Weekly streak</div>
+        <div class="streak-grid" id="streak-grid"></div>
       </div>
     </div>
 
-    <div class="card" style="margin-bottom:16px">
-      <div class="section-label">Monthly calendar</div>
-      <div class="fullcal-wrap">
-        <div class="cal-grid" id="sport-cal-hdr"></div>
-        <div class="cal-grid" id="sport-cal"></div>
-      </div>
-      <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
-        <span style="font-size:11px;display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#dff0ff;display:inline-block;border:1px solid var(--sky-d)"></span>Workout</span>
-        <span style="font-size:11px;display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#f5f5f5;display:inline-block;border:1px solid #ddd"></span>Rest day</span>
+    <div class="card" style="margin-bottom:14px">
+      <div class="slabel">Monthly calendar</div>
+      <div class="cal-grid" id="sc-hdr"></div>
+      <div class="cal-grid" id="sc-cal"></div>
+      <div style="display:flex;gap:14px;margin-top:10px;flex-wrap:wrap">
+        <span style="font-size:11px;display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#B5D4F4;display:inline-block"></span>Workout</span>
+        <span style="font-size:11px;display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#F1EFE8;display:inline-block"></span>Rest day</span>
       </div>
     </div>
 
     <div class="card">
-      <div class="section-label">Log workout</div>
-      <div class="log-row" id="sport-log-list"></div>
-      <div class="input-row" style="flex-wrap:wrap">
-        <select class="inp" id="sport-type-sel">
+      <div class="slabel">Log workout</div>
+      <div id="sw-log"></div>
+      <div class="irow">
+        <select class="inp" id="sw-type">
           <option>Running</option><option>Cycling</option><option>Swimming</option><option>Yoga</option><option>Strength</option><option>HIIT</option><option>Walking</option><option>Dance</option>
         </select>
-        <input class="inp inp-sm" id="sport-mins-inp" type="number" min="10" max="240" value="45" placeholder="min">
-        <input class="inp inp-sm" id="sport-day-inp" type="number" min="1" max="30" value="" placeholder="day">
-        <button class="btn btn-sky" onclick="logWorkout()">+ Log</button>
+        <input class="inp inp-sm" id="sw-mins-inp" type="number" min="10" max="300" value="45" placeholder="min">
+        <input class="inp inp-sm" id="sw-day-inp" type="number" min="1" max="31" placeholder="day">
+        <button class="btn btn-blue" onclick="logWorkout()">+ Log</button>
       </div>
     </div>
   </div>
 
+  <!-- ═══ CYCLE ═══ -->
   <div id="view-cycle" style="display:none">
-    <div class="grid-2" style="margin-bottom:16px">
-      <div class="card">
-        <div class="section-label">Current phase</div>
-        <div class="big-num" style="font-size:22px;margin-top:4px" id="phase-name">–</div>
-        <div style="font-size:12px;color:var(--text-m);margin-top:4px" id="phase-day">Day – of cycle</div>
-        <div class="cycle-phase-bar" id="phase-bar-vis" style="margin-top:16px"></div>
-        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-          <span class="badge badge-rose" style="font-size:10px">Menstrual 1–5</span>
-          <span class="badge badge-amber" style="font-size:10px">Fertile 9–14</span>
-          <span class="badge badge-lilac" style="font-size:10px">Ovulation ~14</span>
-          <span class="badge badge-sky" style="font-size:10px">Luteal 15–28</span>
-        </div>
+    <div class="g2">
+      <div class="card-colored" style="background:#FBEAF0">
+        <div class="slabel" style="color:#993556">Current phase</div>
+        <div style="font-size:20px;font-family:'DM Serif Display',serif;color:#72243E;margin-bottom:6px" id="cy-phase-name">–</div>
+        <div style="font-size:12px;color:#993556" id="cy-phase-day">Day – of cycle</div>
+        <div class="phase-timeline" id="cy-timeline"></div>
       </div>
-      <div class="card">
-        <div class="section-label">Cycle stats</div>
-        <div class="log-row" style="border:none;padding:6px 0">
-          <div class="log-icon" style="background:var(--rose-l)">🩸</div>
-          <div><div class="log-title">Cycle length</div><div class="log-meta">Average</div></div>
-          <div class="log-val"><span id="cycle-len">28</span> days</div>
-        </div>
-        <div class="log-row" style="border:none;padding:6px 0">
-          <div class="log-icon" style="background:var(--lilac-l)">🌙</div>
-          <div><div class="log-title">Next period</div><div class="log-meta">Estimated</div></div>
-          <div class="log-val" id="next-period">–</div>
-        </div>
-        <div class="log-row" style="border:none;padding:6px 0;border-top:1px solid var(--border)">
-          <div class="log-icon" style="background:var(--amber-l)">🌼</div>
-          <div><div class="log-title">Fertile window</div><div class="log-meta">Days 9–14</div></div>
-          <div class="log-val" id="fertile-days">–</div>
+      <div class="card-colored" style="background:#EEEDFE">
+        <div class="slabel" style="color:#534AB7">Cycle stats</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:12px;color:#534AB7">Cycle length</span>
+            <span class="badge b-purple" id="cy-len-badge">28 days</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:12px;color:#534AB7">Next period</span>
+            <span class="badge b-pink" id="cy-next">–</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:12px;color:#534AB7">Fertile window</span>
+            <span class="badge b-amber" id="cy-fertile">–</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:12px;color:#534AB7">Ovulation</span>
+            <span class="badge b-purple" id="cy-ovulation">–</span>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="card" style="margin-bottom:16px">
-      <div class="section-label">Cycle calendar</div>
-      <div class="cal-grid" id="cycle-cal-hdr"></div>
-      <div class="cal-grid" id="cycle-cal"></div>
-      <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
-        <span style="font-size:11px;display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#fce4ec;display:inline-block"></span>Menstrual</span>
-        <span style="font-size:11px;display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#fff3e0;display:inline-block"></span>Fertile</span>
-        <span style="font-size:11px;display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#f3e5f5;display:inline-block"></span>Ovulation</span>
-        <span style="font-size:11px;display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#f9f9f9;display:inline-block"></span>Luteal</span>
+    <div class="phase-cards">
+      <div class="phase-card" style="background:#F4C0D1"><div class="phase-card-label" style="color:#72243E">Menstrual</div><div class="phase-card-days" style="color:#993556">Days 1–5</div></div>
+      <div class="phase-card" style="background:#FAEEDA"><div class="phase-card-label" style="color:#633806">Follicular</div><div class="phase-card-days" style="color:#854F0B">Days 6–8</div></div>
+      <div class="phase-card" style="background:#CECBF6"><div class="phase-card-label" style="color:#3C3489">Ovulation</div><div class="phase-card-days" style="color:#534AB7">Days 9–14</div></div>
+      <div class="phase-card" style="background:#9FE1CB"><div class="phase-card-label" style="color:#085041">Luteal</div><div class="phase-card-days" style="color:#0F6E56">Days 15–28</div></div>
+    </div>
+
+    <div class="card" style="margin-top:14px;margin-bottom:14px">
+      <div class="slabel">Cycle calendar</div>
+      <div class="cal-grid" id="cc-hdr"></div>
+      <div class="cal-grid" id="cc-cal"></div>
+      <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
+        <span style="font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;background:#F4C0D1;display:inline-block"></span>Menstrual</span>
+        <span style="font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;background:#FAEEDA;display:inline-block"></span>Follicular</span>
+        <span style="font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;background:#FAC775;display:inline-block"></span>Fertile</span>
+        <span style="font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;background:#CECBF6;display:inline-block"></span>Ovulation</span>
+        <span style="font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;background:#9FE1CB;display:inline-block"></span>Luteal</span>
       </div>
     </div>
 
     <div class="card">
-      <div class="section-label">Set last period start</div>
-      <div class="input-row">
-        <label style="font-size:13px;color:var(--text-m)">Day of month:</label>
-        <input class="inp inp-sm" id="period-start-inp" type="number" min="1" max="28" value="4">
-        <label style="font-size:13px;color:var(--text-m)">Cycle length:</label>
-        <input class="inp inp-sm" id="cycle-len-inp" type="number" min="21" max="35" value="28">
-        <button class="btn btn-rose" onclick="updateCycle()">Update</button>
+      <div class="slabel">Edit cycle settings</div>
+      <div class="edit-section">
+        <div class="edit-title">Last period start day (of this month)</div>
+        <div class="edit-row">
+          <span class="edit-label">Period start day</span>
+          <input class="inp inp-sm" id="cy-start-inp" type="number" min="1" max="28" value="4">
+          <span style="font-size:12px;color:var(--text-l)">day of month</span>
+        </div>
+        <div class="edit-row">
+          <span class="edit-label">Cycle length</span>
+          <input class="inp inp-sm" id="cy-len-inp" type="number" min="21" max="35" value="28">
+          <span style="font-size:12px;color:var(--text-l)">days (21–35)</span>
+        </div>
+        <div class="edit-row">
+          <span class="edit-label">Period duration</span>
+          <input class="inp inp-sm" id="cy-dur-inp" type="number" min="2" max="8" value="5">
+          <span style="font-size:12px;color:var(--text-l)">days (2–8)</span>
+        </div>
+        <button class="btn btn-pink" onclick="saveCycle()" style="margin-top:4px">Save & update calendar</button>
       </div>
-      <div class="tip-box" id="cycle-tip" style="margin-top:14px">
-        <span class="tip-icon">💡</span> <span id="cycle-tip-text">Set your last period start date to see your personalized cycle calendar.</span>
+      <div class="tip-box" id="cy-tip" style="background:#EEEDFE;color:#3C3489;margin-top:12px">
+        💡 <span id="cy-tip-text">Set your period start day above to personalise your cycle calendar.</span>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="slabel">Log symptoms today</div>
+        <div class="sym-grid" id="sym-grid"></div>
       </div>
     </div>
   </div>
 
+  <!-- ═══ NUTRITION ═══ -->
   <div id="view-nutrition" style="display:none">
-    <div class="grid-3" style="margin-bottom:16px">
-      <div class="card card-sm">
-        <div class="section-label">Calories</div>
-        <div class="big-num" style="font-size:26px" id="cal-today">0<span class="big-unit">kcal</span></div>
-        <div style="font-size:11px;color:var(--text-l);margin-top:4px">Goal: <span id="cal-goal-disp">2000</span></div>
-        <div class="progress-bar-wrap" style="margin-top:8px"><div class="progress-bar" id="cal-bar" style="background:#a8d5b5;width:0%"></div></div>
+    <div class="g3">
+      <div class="card-colored" style="background:#E1F5EE">
+        <div class="slabel" style="color:#0F6E56">Calories</div>
+        <div class="bnum" style="color:#085041;font-size:24px" id="nc-cal">0<span class="bunit">kcal</span></div>
+        <div style="font-size:11px;color:#0F6E56;margin-top:3px">Goal: <span id="nc-cal-goal">2000</span></div>
+        <div class="pbar-wrap"><div class="pbar" id="nc-cal-bar" style="background:#5DCAA5;width:0%"></div></div>
       </div>
-      <div class="card card-sm">
-        <div class="section-label">Water</div>
-        <div class="big-num" style="font-size:26px" id="water-today">0<span class="big-unit">ml</span></div>
-        <div style="font-size:11px;color:var(--text-l);margin-top:4px">Goal: 2000ml</div>
-        <div class="progress-bar-wrap" style="margin-top:8px"><div class="progress-bar" id="water-bar" style="background:#aad4f5;width:0%"></div></div>
+      <div class="card-colored" style="background:#E6F1FB">
+        <div class="slabel" style="color:#185FA5">Water</div>
+        <div class="bnum" style="color:#0C447C;font-size:24px" id="nc-water">0<span class="bunit">ml</span></div>
+        <div style="font-size:11px;color:#185FA5;margin-top:3px">Goal: <span id="nc-water-goal">2000</span>ml</div>
+        <div class="pbar-wrap"><div class="pbar" id="nc-water-bar" style="background:#378ADD;width:0%"></div></div>
       </div>
-      <div class="card card-sm">
-        <div class="section-label">Protein</div>
-        <div class="big-num" style="font-size:26px" id="protein-today">0<span class="big-unit">g</span></div>
-        <div style="font-size:11px;color:var(--text-l);margin-top:4px">Goal: <span id="protein-goal-disp">60</span>g</div>
-        <div class="progress-bar-wrap" style="margin-top:8px"><div class="progress-bar" id="protein-bar" style="background:#c9bff0;width:0%"></div></div>
+      <div class="card-colored" style="background:#FBEAF0">
+        <div class="slabel" style="color:#993556">Protein</div>
+        <div class="bnum" style="color:#72243E;font-size:24px" id="nc-prot">0<span class="bunit">g</span></div>
+        <div style="font-size:11px;color:#993556;margin-top:3px">Goal: <span id="nc-prot-goal">60</span>g</div>
+        <div class="pbar-wrap"><div class="pbar" id="nc-prot-bar" style="background:#D4537E;width:0%"></div></div>
       </div>
     </div>
 
-    <div class="grid-2" style="margin-bottom:16px">
+    <div class="g2">
       <div class="card">
-        <div class="section-label">Macros today</div>
+        <div class="slabel">Macros</div>
         <div style="display:flex;align-items:center;gap:16px">
-          <div class="nutrition-ring">
-            <svg class="ring-svg" width="100" height="100" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="38" fill="none" stroke="#f0ede8" stroke-width="10"/>
-              <circle id="ring-carb" cx="50" cy="50" r="38" fill="none" stroke="#f5d4a0" stroke-width="10" stroke-dasharray="238.76" stroke-dashoffset="238.76"/>
-              <circle id="ring-fat" cx="50" cy="50" r="38" fill="none" stroke="#c9bff0" stroke-width="10" stroke-dasharray="238.76" stroke-dashoffset="238.76"/>
-              <circle id="ring-prot" cx="50" cy="50" r="38" fill="none" stroke="#a8d5b5" stroke-width="10" stroke-dasharray="238.76" stroke-dashoffset="238.76"/>
+          <div class="ring-wrap">
+            <svg class="ring-svg" width="96" height="96" viewBox="0 0 96 96">
+              <circle cx="48" cy="48" r="36" fill="none" stroke="#f0ede8" stroke-width="10"/>
+              <circle id="ring-c" cx="48" cy="48" r="36" fill="none" stroke="#FAC775" stroke-width="10" stroke-dasharray="226.19" stroke-dashoffset="226.19" stroke-linecap="round"/>
+              <circle id="ring-f" cx="48" cy="48" r="36" fill="none" stroke="#AFA9EC" stroke-width="10" stroke-dasharray="226.19" stroke-dashoffset="226.19" stroke-linecap="round"/>
+              <circle id="ring-p" cx="48" cy="48" r="36" fill="none" stroke="#5DCAA5" stroke-width="10" stroke-dasharray="226.19" stroke-dashoffset="226.19" stroke-linecap="round"/>
             </svg>
-            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center">
-              <div id="ring-pct" style="font-size:16px;font-weight:500;font-family:'DM Serif Display',serif">–</div>
-            </div>
+            <div class="ring-center"><div id="ring-pct" style="font-size:15px;font-weight:500;color:var(--text)">–</div></div>
           </div>
           <div style="flex:1">
-            <div class="macro-row"><div class="macro-dot" style="background:#a8d5b5"></div><div class="macro-name">Protein</div><div class="macro-val"><span id="m-prot">0</span>g</div></div>
-            <div class="macro-row"><div class="macro-dot" style="background:#f5d4a0"></div><div class="macro-name">Carbs</div><div class="macro-val"><span id="m-carb">0</span>g</div></div>
-            <div class="macro-row"><div class="macro-dot" style="background:#c9bff0"></div><div class="macro-name">Fat</div><div class="macro-val"><span id="m-fat">0</span>g</div></div>
+            <div class="macro-row"><div class="macro-dot" style="background:#5DCAA5"></div><div class="macro-name">Protein</div><div class="macro-val"><span id="m-p">0</span>g</div></div>
+            <div class="macro-row"><div class="macro-dot" style="background:#FAC775"></div><div class="macro-name">Carbs</div><div class="macro-val"><span id="m-c">0</span>g</div></div>
+            <div class="macro-row"><div class="macro-dot" style="background:#AFA9EC"></div><div class="macro-name">Fat</div><div class="macro-val"><span id="m-f">0</span>g</div></div>
           </div>
         </div>
       </div>
       <div class="card">
-        <div class="section-label">Nutrition goals</div>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <div style="display:flex;align-items:center;gap:8px">
-            <label style="font-size:12px;color:var(--text-m);width:80px">Calories</label>
-            <input class="inp" style="flex:1" type="number" id="g-cal" value="2000" min="1000" max="3500">
-          </div>
-          <div style="display:flex;align-items:center;gap:8px">
-            <label style="font-size:12px;color:var(--text-m);width:80px">Protein (g)</label>
-            <input class="inp" style="flex:1" type="number" id="g-prot" value="60" min="20" max="200">
-          </div>
-          <div style="display:flex;align-items:center;gap:8px">
-            <label style="font-size:12px;color:var(--text-m);width:80px">Water (ml)</label>
-            <input class="inp" style="flex:1" type="number" id="g-water" value="2000" min="500" max="4000">
-          </div>
-          <button class="btn btn-sage" onclick="saveGoals()" style="margin-top:4px">Save goals</button>
+        <div class="slabel">Daily goals</div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;gap:8px"><label style="font-size:12px;color:var(--text-m);width:80px">Calories</label><input class="inp" style="flex:1" type="number" id="g-cal" value="2000"></div>
+          <div style="display:flex;align-items:center;gap:8px"><label style="font-size:12px;color:var(--text-m);width:80px">Protein g</label><input class="inp" style="flex:1" type="number" id="g-prot" value="60"></div>
+          <div style="display:flex;align-items:center;gap:8px"><label style="font-size:12px;color:var(--text-m);width:80px">Water ml</label><input class="inp" style="flex:1" type="number" id="g-water" value="2000"></div>
+          <button class="btn btn-teal" onclick="saveGoals()">Save goals</button>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <div class="section-label">Log meal or drink</div>
-      <div id="meal-log" style="max-height:200px;overflow-y:auto"></div>
-      <div class="input-row" style="flex-wrap:wrap">
-        <input class="inp" style="flex:1;min-width:120px" id="meal-name" placeholder="Food / meal name">
-        <input class="inp inp-sm" id="meal-cal" type="number" placeholder="kcal" min="0">
-        <input class="inp inp-sm" id="meal-prot" type="number" placeholder="g prot" min="0">
-        <input class="inp inp-sm" id="meal-carb" type="number" placeholder="g carb" min="0">
-        <input class="inp inp-sm" id="meal-fat" type="number" placeholder="g fat" min="0">
-        <button class="btn btn-sage" onclick="logMeal()">+ Add</button>
+      <div class="slabel">Meal log</div>
+      <div id="meal-log" style="max-height:190px;overflow-y:auto"></div>
+      <div class="irow">
+        <input class="inp" style="flex:1;min-width:110px" id="meal-name" placeholder="Food or meal name">
+        <input class="inp inp-sm" id="meal-cal" type="number" placeholder="kcal">
+        <input class="inp inp-sm" id="meal-p" type="number" placeholder="g prot">
+        <input class="inp inp-sm" id="meal-c" type="number" placeholder="g carb">
+        <input class="inp inp-sm" id="meal-f" type="number" placeholder="g fat">
+        <button class="btn btn-teal" onclick="logMeal()">+ Add</button>
       </div>
-      <div style="display:flex;gap:8px;margin-top:10px">
-        <button class="btn btn-sky" onclick="addWater(250)" style="font-size:12px">+ 250ml water</button>
-        <button class="btn btn-sky" onclick="addWater(500)" style="font-size:12px">+ 500ml water</button>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn btn-blue" onclick="addWater(250)" style="font-size:12px">+ 250ml water</button>
+        <button class="btn btn-blue" onclick="addWater(500)" style="font-size:12px">+ 500ml water</button>
+        <button class="btn btn-blue" onclick="addWater(750)" style="font-size:12px">+ 750ml water</button>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-let curMonth=3,curYear=2026;
-let sportData={};let cycleData={periodStart:4,cycleLen:28};let nutritionData={meals:[],water:0,goals:{cal:2000,prot:60,water:2000}};
+const DAYS=['Su','Mo','Tu','We','Th','Fr','Sa'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let cM=3,cY=2026;
 const today=new Date(2026,3,1);
+let sportData={};
+let cycle={start:4,len:28,dur:5};
+let nutrition={meals:[],water:0,goals:{cal:2000,prot:60,water:2000}};
+const SYMPTOMS=['Cramps','Bloating','Fatigue','Headache','Mood swings','Acne','Breast pain','Back pain'];
+let activeSymptoms=new Set();
+const SPORT_ICONS={Running:'🏃',Cycling:'🚴',Swimming:'🏊',Yoga:'🧘',Strength:'🏋️',HIIT:'⚡',Walking:'🚶',Dance:'💃'};
+
+function dim(){return new Date(cY,cM+1,0).getDate();}
+function fdow(){return new Date(cY,cM,1).getDay();}
+function isToday(d){return cY===today.getFullYear()&&cM===today.getMonth()&&d===today.getDate();}
 
 function changeMonth(d){
-  curMonth+=d;if(curMonth>11){curMonth=0;curYear++;}if(curMonth<0){curMonth=11;curYear--;}
-  const names=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  document.getElementById('monthLabel').textContent=names[curMonth]+' '+curYear;
-  renderActiveView();
+  cM+=d;if(cM>11){cM=0;cY++;}if(cM<0){cM=11;cY--;}
+  document.getElementById('monthLabel').textContent=MONTHS[cM]+' '+cY;
+  document.getElementById('month-sub').textContent='Monthly overview · '+MONTHS[cM]+' '+cY;
+  renderActive();
 }
 
 function setTab(t,el){
-  ['sport','cycle','nutrition'].forEach(v=>{
-    document.getElementById('view-'+v).style.display=v===t?'block':'none';
-  });
-  document.querySelectorAll('.tab').forEach(b=>b.className='tab');
-  el.className='tab active-'+t;
-  renderActiveView();
+  ['sport','cycle','nutrition'].forEach(v=>document.getElementById('view-'+v).style.display=v===t?'block':'none');
+  document.querySelectorAll('.tab').forEach(b=>{b.className='tab'});
+  el.className='tab t-'+t;
+  renderActive();
 }
 
-function renderActiveView(){
-  const sv=document.getElementById('view-sport');
-  if(sv.style.display!=='none')renderSport();
-  const cv=document.getElementById('view-cycle');
-  if(cv.style.display!=='none')renderCycle();
-  const nv=document.getElementById('view-nutrition');
-  if(nv.style.display!=='none')renderNutrition();
+function renderActive(){
+  if(document.getElementById('view-sport').style.display!=='none')renderSport();
+  if(document.getElementById('view-cycle').style.display!=='none')renderCycle();
+  if(document.getElementById('view-nutrition').style.display!=='none')renderNutrition();
 }
 
-function daysInMonth(m,y){return new Date(y,m+1,0).getDate();}
-function firstDayOfMonth(m,y){return new Date(y,m,1).getDay();}
-
-function buildCalHeader(id){
+function buildHdr(id){
   const c=document.getElementById(id);c.innerHTML='';
-  DAYS.forEach(d=>{const e=document.createElement('div');e.className='cal-day-hdr';e.textContent=d;c.appendChild(e);});
-}
-
-function renderSportCal(){
-  buildCalHeader('sport-cal-hdr');
-  const cal=document.getElementById('sport-cal');cal.innerHTML='';
-  const total=daysInMonth(curMonth,curYear);
-  const first=firstDayOfMonth(curMonth,curYear);
-  for(let i=0;i<first;i++){const e=document.createElement('div');e.className='cal-day empty';cal.appendChild(e);}
-  for(let d=1;d<=total;d++){
-    const e=document.createElement('div');e.className='cal-day';e.textContent=d;
-    const key=curYear+'-'+curMonth+'-'+d;
-    const isToday=curYear===today.getFullYear()&&curMonth===today.getMonth()&&d===today.getDate();
-    if(isToday)e.classList.add('today');
-    if(sportData[key]){e.classList.add('sport-done');e.title=sportData[key].type+' '+sportData[key].mins+'min';}
-    else if(d<=today.getDate()&&curMonth===today.getMonth()&&curYear===today.getFullYear()){e.classList.add('sport-rest');}
-    e.onclick=()=>toggleSportDay(d,key,e);
-    cal.appendChild(e);
-  }
-}
-
-function toggleSportDay(d,key,el){
-  if(sportData[key]){delete sportData[key];el.classList.remove('sport-done');el.classList.add('sport-rest');}
-  updateSportStats();
+  DAYS.forEach(d=>{const e=document.createElement('div');e.className='cal-hdr';e.textContent=d;c.appendChild(e);});
 }
 
 function renderSport(){
-  renderSportCal();
+  buildHdr('sc-hdr');
+  const cal=document.getElementById('sc-cal');cal.innerHTML='';
+  const total=dim(),first=fdow();
+  for(let i=0;i<first;i++){const e=document.createElement('div');e.className='cal-day empty';cal.appendChild(e);}
+  for(let d=1;d<=total;d++){
+    const e=document.createElement('div');e.className='cal-day';e.textContent=d;
+    const key=cY+'-'+cM+'-'+d;
+    if(isToday(d))e.classList.add('today');
+    if(sportData[key])e.classList.add('d-workout');
+    else if(d<today.getDate()&&cM===today.getMonth()&&cY===today.getFullYear())e.classList.add('d-rest');
+    e.onclick=()=>{if(sportData[key]){delete sportData[key];e.classList.remove('d-workout');e.classList.add('d-rest');}updateSportStats();};
+    cal.appendChild(e);
+  }
   updateSportStats();
 }
 
 function updateSportStats(){
-  const keys=Object.keys(sportData).filter(k=>k.startsWith(curYear+'-'+curMonth+'-'));
-  const count=keys.length;
-  const totalMins=keys.reduce((s,k)=>s+(sportData[k].mins||0),0);
-  const goal=12;
-  document.getElementById('sport-workouts').innerHTML=count+'<span class="big-unit">workouts</span>';
-  document.getElementById('sport-goal-disp').textContent=goal;
-  const pct=Math.min(100,Math.round(count/goal*100));
-  document.getElementById('sport-pct').textContent=pct+'%';
-  document.getElementById('sport-bar').style.width=pct+'%';
-  document.getElementById('total-mins').innerHTML=totalMins+'<span class="big-unit">min</span>';
-  const types={};
-  keys.forEach(k=>{const t=sportData[k].type;types[t]=(types[t]||0)+1;});
-  const tr=document.getElementById('sport-types');tr.innerHTML='';
-  Object.keys(types).forEach(t=>{
-    const b=document.createElement('span');b.className='badge badge-sky';b.textContent=t+' ×'+types[t];tr.appendChild(b);
-  });
-  const dots=document.getElementById('streak-dots');dots.innerHTML='';
+  const keys=Object.keys(sportData).filter(k=>k.startsWith(cY+'-'+cM+'-'));
+  const count=keys.length,totalMins=keys.reduce((s,k)=>s+(sportData[k].mins||0),0);
+  const goal=12,pct=Math.min(100,Math.round(count/goal*100));
+  document.getElementById('sw-count').innerHTML=count+'<span class="bunit">workouts</span>';
+  document.getElementById('sw-mins').innerHTML=totalMins+'<span class="bunit">min</span>';
+  document.getElementById('sw-pct').textContent=pct+'%';
+  document.getElementById('sw-bar').style.width=pct+'%';
+  const types={};keys.forEach(k=>{const t=sportData[k].type;types[t]=(types[t]||0)+1;});
+  const tr=document.getElementById('sw-types');tr.innerHTML='';
+  Object.keys(types).forEach(t=>{const b=document.createElement('span');b.className='badge b-blue';b.style.marginBottom='4px';b.textContent=t+' ×'+types[t];tr.appendChild(b);});
+  const sg=document.getElementById('streak-grid');sg.innerHTML='';
   for(let w=0;w<4;w++){
-    const wd=document.createElement('div');wd.style.cssText='display:flex;gap:4px;margin-bottom:4px';
+    const row=document.createElement('div');row.className='streak-row';
     for(let d=0;d<7;d++){
-      const day=w*7+d+1;
-      const key=curYear+'-'+curMonth+'-'+day;
-      const dot=document.createElement('div');
-      dot.style.cssText='width:22px;height:22px;border-radius:6px;font-size:10px;display:flex;align-items:center;justify-content:center;';
-      if(sportData[key])dot.style.background='#aad4f5';
-      else dot.style.background='#f0ede8';
-      dot.textContent=day<=daysInMonth(curMonth,curYear)?day:'';
-      wd.appendChild(dot);
-    }
-    dots.appendChild(wd);
+      const day=w*7+d+1;if(day>dim())continue;
+      const key=cY+'-'+cM+'-'+day;
+      const cell=document.createElement('div');cell.className='streak-cell';
+      cell.style.background=sportData[key]?'#378ADD':'#F1EFE8';
+      cell.style.color=sportData[key]?'#fff':'#B4B2A9';
+      cell.textContent=day;row.appendChild(cell);
+    }sg.appendChild(row);
   }
-  const ll=document.getElementById('sport-log-list');
-  const recent=Object.keys(sportData).filter(k=>k.startsWith(curYear+'-'+curMonth+'-')).sort().slice(-3).reverse();
-  if(recent.length===0){ll.innerHTML='<div style="font-size:13px;color:var(--text-l);padding:10px 0">No workouts logged yet this month.</div>';}
-  else{
-    ll.innerHTML='';
-    recent.forEach(k=>{
-      const d=sportData[k];const day=k.split('-')[2];
-      const icons={Running:'🏃',Cycling:'🚴',Swimming:'🏊',Yoga:'🧘',Strength:'🏋️',HIIT:'⚡',Walking:'🚶',Dance:'💃'};
-      ll.innerHTML+=`<div class="log-row"><div class="log-icon" style="background:var(--sky-l);font-size:15px">${icons[d.type]||'🏅'}</div><div><div class="log-title">${d.type}</div><div class="log-meta">Day ${day}</div></div><div class="log-val">${d.mins} min</div></div>`;
-    });
-  }
+  const ll=document.getElementById('sw-log');
+  const recent=Object.keys(sportData).filter(k=>k.startsWith(cY+'-'+cM+'-')).sort().slice(-3).reverse();
+  if(!recent.length){ll.innerHTML='<div style="font-size:13px;color:var(--text-l);padding:8px 0">No workouts logged yet.</div>';return;}
+  ll.innerHTML='';
+  recent.forEach(k=>{
+    const dd=sportData[k],day=k.split('-')[2];
+    ll.innerHTML+=`<div class="log-row"><div class="log-icon" style="background:#B5D4F4">${SPORT_ICONS[dd.type]||'🏅'}</div><div><div class="log-title">${dd.type}</div><div class="log-meta">Day ${day}</div></div><div class="log-val" style="color:#0C447C">${dd.mins} min</div></div>`;
+  });
 }
 
 function logWorkout(){
-  const type=document.getElementById('sport-type-sel').value;
-  const mins=parseInt(document.getElementById('sport-mins-inp').value)||45;
-  let day=parseInt(document.getElementById('sport-day-inp').value);
-  if(!day||day<1||day>daysInMonth(curMonth,curYear))day=today.getDate();
-  const key=curYear+'-'+curMonth+'-'+day;
-  sportData[key]={type,mins};
-  document.getElementById('sport-day-inp').value='';
+  const type=document.getElementById('sw-type').value;
+  const mins=parseInt(document.getElementById('sw-mins-inp').value)||45;
+  let day=parseInt(document.getElementById('sw-day-inp').value);
+  if(!day||day<1||day>dim())day=today.getDate();
+  sportData[cY+'-'+cM+'-'+day]={type,mins};
+  document.getElementById('sw-day-inp').value='';
   renderSport();
 }
 
 function getCycleDay(d){
-  const s=cycleData.periodStart;
-  const diff=d-s;
-  if(diff<0)return((diff%cycleData.cycleLen)+cycleData.cycleLen)%cycleData.cycleLen+1;
-  return(diff%cycleData.cycleLen)+1;
+  const diff=d-cycle.start;
+  return((diff%cycle.len)+cycle.len)%cycle.len+1;
 }
 
-function getPhaseInfo(cd){
-  if(cd<=5)return{name:'Menstrual phase',cls:'menses',tip:'During menstruation, focus on gentle movement like yoga or walking. Iron-rich foods can help replenish energy.'};
-  if(cd<=8)return{name:'Follicular phase',cls:'fertile',tip:'Energy is rising! Great time for cardio and strength training. Your body is preparing for ovulation.'};
+function getPhase(cd){
+  if(cd<=cycle.dur)return{name:'Menstrual phase',cls:'d-menses',tip:'Rest and gentle movement. Iron-rich foods help replenish energy during menstruation.'};
+  if(cd<=8)return{name:'Follicular phase',cls:'d-follicular',tip:'Energy is rising! Great time for cardio and strength training. Oestrogen starts climbing.'};
   if(cd<=14){
-    if(cd===13||cd===14)return{name:'Ovulation',cls:'ovulation',tip:'Peak energy! High-intensity workouts work well now. Ovulation typically occurs around day 14.'};
-    return{name:'Fertile window',cls:'fertile',tip:'Estrogen peaks in this phase — you may feel energetic and motivated. Great for challenging workouts!'};
+    if(cd>=13)return{name:'Ovulation',cls:'d-ovulation',tip:'Peak energy and libido. High-intensity workouts work well now. Your most fertile day!'};
+    return{name:'Fertile window',cls:'d-fertile',tip:'Oestrogen peaks — you may feel energetic and motivated. Good for challenging workouts.'};
   }
-  return{name:'Luteal phase',cls:'luteal',tip:'You may feel more tired as progesterone rises. Prioritize rest, magnesium-rich foods, and lighter exercise.'};
+  return{name:'Luteal phase',cls:'d-luteal',tip:'Progesterone rises — prioritise rest, magnesium-rich foods, and lighter exercise.'};
 }
 
 function renderCycle(){
-  buildCalHeader('cycle-cal-hdr');
-  const cal=document.getElementById('cycle-cal');cal.innerHTML='';
-  const total=daysInMonth(curMonth,curYear);
-  const first=firstDayOfMonth(curMonth,curYear);
+  buildHdr('cc-hdr');
+  const cal=document.getElementById('cc-cal');cal.innerHTML='';
+  const total=dim(),first=fdow();
   for(let i=0;i<first;i++){const e=document.createElement('div');e.className='cal-day empty';cal.appendChild(e);}
   for(let d=1;d<=total;d++){
     const e=document.createElement('div');e.className='cal-day';e.textContent=d;
     const cd=getCycleDay(d);
-    const ph=getPhaseInfo(cd);
+    const ph=getPhase(cd);
     e.classList.add(ph.cls);
-    const isToday=curYear===today.getFullYear()&&curMonth===today.getMonth()&&d===today.getDate();
-    if(isToday){e.classList.add('today');e.style.border='2px solid #888';}
-    e.title='Day '+cd+' of cycle: '+ph.name;
+    if(isToday(d)){e.classList.add('today');e.style.borderColor='#555';}
+    e.title='Day '+cd+': '+ph.name;
     cal.appendChild(e);
   }
-  const todayCd=getCycleDay(today.getDate());
-  const todayPh=getPhaseInfo(todayCd);
-  document.getElementById('phase-name').innerHTML='<span class="badge badge-rose">'+todayPh.name+'</span>';
-  document.getElementById('phase-day').textContent='Day '+todayCd+' of '+cycleData.cycleLen+'-day cycle';
-  document.getElementById('cycle-tip-text').textContent=todayPh.tip;
-  const cl=cycleData.cycleLen;
-  const bar=document.getElementById('phase-bar-vis');
-  bar.innerHTML=`
-    <div class="phase-seg" style="background:#f48fb1;grid-column:span ${Math.round(5/28*cl)}">M</div>
-    <div class="phase-seg" style="background:#ffcc80;grid-column:span ${Math.round(6/28*cl)}">F</div>
-    <div class="phase-seg" style="background:#ce93d8;grid-column:span 1">O</div>
-    <div class="phase-seg" style="background:#b0bec5;grid-column:span ${Math.round(14/28*cl)}">L</div>
-  `;
-  const nextP=cycleData.periodStart+(cycleData.cycleLen);
-  document.getElementById('next-period').textContent='Day '+nextP+' (est.)';
-  document.getElementById('cycle-len').textContent=cycleData.cycleLen;
-  document.getElementById('fertile-days').textContent='Days '+(cycleData.periodStart+8)+'–'+(cycleData.periodStart+13);
+  const tCd=getCycleDay(today.getDate());
+  const tPh=getPhase(tCd);
+  document.getElementById('cy-phase-name').textContent=tPh.name;
+  document.getElementById('cy-phase-day').textContent='Day '+tCd+' of '+cycle.len+'-day cycle';
+  document.getElementById('cy-tip-text').textContent=tPh.tip;
+  document.getElementById('cy-len-badge').textContent=cycle.len+' days';
+  const nextDay=cycle.start+cycle.len;
+  document.getElementById('cy-next').textContent='Day '+nextDay+' (est.)';
+  document.getElementById('cy-fertile').textContent='Days '+(cycle.start+8)+'–'+(cycle.start+13);
+  document.getElementById('cy-ovulation').textContent='~Day '+(cycle.start+13);
+  const tl=document.getElementById('cy-timeline');
+  tl.innerHTML=`<div class="phase-seg" style="background:#D4537E">M</div><div class="phase-seg" style="background:#EF9F27">F</div><div class="phase-seg" style="background:#7F77DD">O</div><div class="phase-seg" style="background:#1D9E75">L</div>`;
+
+  const syms=document.getElementById('sym-grid');syms.innerHTML='';
+  SYMPTOMS.forEach(s=>{
+    const b=document.createElement('div');b.className='sym-btn';
+    const on=activeSymptoms.has(s);
+    b.style.background=on?'#F4C0D1':'#fdfcfa';
+    b.style.color=on?'#72243E':'var(--text-m)';
+    b.style.borderColor=on?'#D4537E':'var(--border)';
+    b.textContent=s;
+    b.onclick=()=>{on?activeSymptoms.delete(s):activeSymptoms.add(s);renderCycle();};
+    syms.appendChild(b);
+  });
+
+  document.getElementById('cy-start-inp').value=cycle.start;
+  document.getElementById('cy-len-inp').value=cycle.len;
+  document.getElementById('cy-dur-inp').value=cycle.dur;
 }
 
-function updateCycle(){
-  cycleData.periodStart=parseInt(document.getElementById('period-start-inp').value)||4;
-  cycleData.cycleLen=parseInt(document.getElementById('cycle-len-inp').value)||28;
+function saveCycle(){
+  const s=parseInt(document.getElementById('cy-start-inp').value);
+  const l=parseInt(document.getElementById('cy-len-inp').value);
+  const d=parseInt(document.getElementById('cy-dur-inp').value);
+  if(s>=1&&s<=28)cycle.start=s;
+  if(l>=21&&l<=35)cycle.len=l;
+  if(d>=2&&d<=8)cycle.dur=d;
   renderCycle();
 }
 
 function renderNutrition(){
-  const {meals,water,goals}=nutritionData;
-  const totCal=meals.reduce((s,m)=>s+(m.cal||0),0);
-  const totProt=meals.reduce((s,m)=>s+(m.prot||0),0);
-  const totCarb=meals.reduce((s,m)=>s+(m.carb||0),0);
-  const totFat=meals.reduce((s,m)=>s+(m.fat||0),0);
-  document.getElementById('cal-today').innerHTML=totCal+'<span class="big-unit">kcal</span>';
-  document.getElementById('cal-goal-disp').textContent=goals.cal;
-  document.getElementById('cal-bar').style.width=Math.min(100,Math.round(totCal/goals.cal*100))+'%';
-  document.getElementById('water-today').innerHTML=water+'<span class="big-unit">ml</span>';
-  document.getElementById('water-bar').style.width=Math.min(100,Math.round(water/goals.water*100))+'%';
-  document.getElementById('protein-today').innerHTML=totProt+'<span class="big-unit">g</span>';
-  document.getElementById('protein-goal-disp').textContent=goals.prot;
-  document.getElementById('protein-bar').style.width=Math.min(100,Math.round(totProt/goals.prot*100))+'%';
-  document.getElementById('m-prot').textContent=totProt;
-  document.getElementById('m-carb').textContent=totCarb;
-  document.getElementById('m-fat').textContent=totFat;
-  const totalMacroG=totProt+totCarb+totFat;
-  const circ=238.76;
-  if(totalMacroG>0){
-    const pProt=totProt/totalMacroG;const pCarb=totCarb/totalMacroG;const pFat=totFat/totalMacroG;
-    document.getElementById('ring-prot').style.strokeDashoffset=circ*(1-pProt);
-    document.getElementById('ring-fat').style.strokeDashoffset=circ*(1-pFat);
-    document.getElementById('ring-carb').style.strokeDashoffset=circ*(1-pCarb);
-    document.getElementById('ring-pct').textContent=Math.round(pProt*100)+'%\nprot';
-  }else{document.getElementById('ring-prot').style.strokeDashoffset=circ;document.getElementById('ring-pct').textContent='–';}
-  const ml=document.getElementById('meal-log');
-  if(meals.length===0){ml.innerHTML='<div style="font-size:13px;color:var(--text-l);padding:10px 0">No meals logged yet today.</div>';}
-  else{
-    ml.innerHTML=meals.map((m,i)=>`<div class="log-row"><div class="log-icon" style="background:var(--sage-l)">🍽</div><div><div class="log-title">${m.name}</div><div class="log-meta">${m.cal?m.cal+' kcal':''} ${m.prot?'· '+m.prot+'g prot':''}</div></div><div class="log-val" style="cursor:pointer;color:var(--text-l)" onclick="removeMeal(${i})">✕</div></div>`).join('');
+  const{meals,water,goals}=nutrition;
+  const tC=meals.reduce((s,m)=>s+(m.cal||0),0);
+  const tP=meals.reduce((s,m)=>s+(m.prot||0),0);
+  const tCa=meals.reduce((s,m)=>s+(m.carb||0),0);
+  const tF=meals.reduce((s,m)=>s+(m.fat||0),0);
+  document.getElementById('nc-cal').innerHTML=tC+'<span class="bunit">kcal</span>';
+  document.getElementById('nc-cal-goal').textContent=goals.cal;
+  document.getElementById('nc-cal-bar').style.width=Math.min(100,Math.round(tC/goals.cal*100))+'%';
+  document.getElementById('nc-water').innerHTML=water+'<span class="bunit">ml</span>';
+  document.getElementById('nc-water-goal').textContent=goals.water;
+  document.getElementById('nc-water-bar').style.width=Math.min(100,Math.round(water/goals.water*100))+'%';
+  document.getElementById('nc-prot').innerHTML=tP+'<span class="bunit">g</span>';
+  document.getElementById('nc-prot-goal').textContent=goals.prot;
+  document.getElementById('nc-prot-bar').style.width=Math.min(100,Math.round(tP/goals.prot*100))+'%';
+  document.getElementById('m-p').textContent=tP;
+  document.getElementById('m-c').textContent=tCa;
+  document.getElementById('m-f').textContent=tF;
+  const tot=tP+tCa+tF,circ=226.19;
+  if(tot>0){
+    document.getElementById('ring-p').style.strokeDashoffset=circ*(1-tP/tot);
+    document.getElementById('ring-c').style.strokeDashoffset=circ*(1-tCa/tot);
+    document.getElementById('ring-f').style.strokeDashoffset=circ*(1-tF/tot);
+    document.getElementById('ring-pct').textContent=Math.round(tP/tot*100)+'%';
+  }else{
+    ['ring-p','ring-c','ring-f'].forEach(id=>document.getElementById(id).style.strokeDashoffset=circ);
+    document.getElementById('ring-pct').textContent='–';
   }
+  const ml=document.getElementById('meal-log');
+  if(!meals.length){ml.innerHTML='<div style="font-size:13px;color:var(--text-l);padding:8px 0">No meals logged yet today.</div>';return;}
+  ml.innerHTML=meals.map((m,i)=>`<div class="log-row"><div class="log-icon" style="background:#C0DD97">🍽️</div><div><div class="log-title">${m.name}</div><div class="log-meta">${m.cal?m.cal+' kcal · ':''} ${m.prot?m.prot+'g prot':''}</div></div><div class="log-val" style="cursor:pointer;color:var(--text-l);font-size:16px" onclick="removeMeal(${i})">×</div></div>`).join('');
 }
 
 function logMeal(){
-  const name=document.getElementById('meal-name').value.trim();
-  if(!name)return;
+  const name=document.getElementById('meal-name').value.trim();if(!name)return;
   const cal=parseInt(document.getElementById('meal-cal').value)||0;
-  const prot=parseInt(document.getElementById('meal-prot').value)||0;
-  const carb=parseInt(document.getElementById('meal-carb').value)||0;
-  const fat=parseInt(document.getElementById('meal-fat').value)||0;
-  nutritionData.meals.push({name,cal,prot,carb,fat});
-  ['meal-name','meal-cal','meal-prot','meal-carb','meal-fat'].forEach(id=>document.getElementById(id).value='');
+  const prot=parseInt(document.getElementById('meal-p').value)||0;
+  const carb=parseInt(document.getElementById('meal-c').value)||0;
+  const fat=parseInt(document.getElementById('meal-f').value)||0;
+  nutrition.meals.push({name,cal,prot,carb,fat});
+  ['meal-name','meal-cal','meal-p','meal-c','meal-f'].forEach(id=>document.getElementById(id).value='');
   renderNutrition();
 }
 
-function removeMeal(i){nutritionData.meals.splice(i,1);renderNutrition();}
-
-function addWater(ml){nutritionData.water+=ml;renderNutrition();}
-
+function removeMeal(i){nutrition.meals.splice(i,1);renderNutrition();}
+function addWater(ml){nutrition.water+=ml;renderNutrition();}
 function saveGoals(){
-  nutritionData.goals.cal=parseInt(document.getElementById('g-cal').value)||2000;
-  nutritionData.goals.prot=parseInt(document.getElementById('g-prot').value)||60;
-  nutritionData.goals.water=parseInt(document.getElementById('g-water').value)||2000;
+  nutrition.goals.cal=parseInt(document.getElementById('g-cal').value)||2000;
+  nutrition.goals.prot=parseInt(document.getElementById('g-prot').value)||60;
+  nutrition.goals.water=parseInt(document.getElementById('g-water').value)||2000;
   renderNutrition();
 }
 
